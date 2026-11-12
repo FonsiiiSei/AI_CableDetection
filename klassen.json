@@ -1,6 +1,6 @@
 [
-  "hdmi",
-  "rj45",
-  "usb",
-  "vga"
+  "hdmi-cable",
+  "internet-cable",
+  "usb-cable",
+  "vga-cable"
 ]

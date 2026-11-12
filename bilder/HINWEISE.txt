@@ -1,0 +1,7 @@
+Kabelkategorien fuer Bildklassifikation
+
+train/, test/ und validate/ enthalten je einen Unterordner pro Klasse.
+Jede markierte Bounding Box wurde als eigenes JPEG ausgeschnitten.
+Die originale Split-Zuordnung wurde beibehalten. Keine neuen Augmentationen.
+Die Anzahl der Ausschnitte ist hoeher als die Anzahl der Originalbilder.
+Die Qualitaet und Richtigkeit der Originalannotation wurde nicht manuell geprueft.
