@@ -1,0 +1,5 @@
+{
+  "schwellenwert": 0.6,
+  "validierungsgenauigkeit": 0.7308,
+  "hinweis": "Ensemble aus sicherung_mit_farbe_v1 + v2 + v3, Schwellenwert manuell"
+}

@@ -1,0 +1,5 @@
+{
+  "schwellenwert": 0.6,
+  "validierungsgenauigkeit": 0.7308,
+  "hinweis": "Gewichtetes Ensemble: v1 x1 + v2 x1 + v3 x0.4, Schwellenwert manuell"
+}

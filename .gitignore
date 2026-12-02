@@ -1,0 +1,9 @@
+__pycache__/
+.venv/
+venv/
+
+# wird von daten_vorbereiten.py jederzeit neu erzeugt
+cablescout_daten/02_datensatz/
+
+# lokale Datenbank mit den Tags jedes Nutzers
+datenbank/*.db
