@@ -1,5 +1,6 @@
 [
   "hdmi",
+  "vga",
   "usb_a",
   "usb_c",
   "lightning",

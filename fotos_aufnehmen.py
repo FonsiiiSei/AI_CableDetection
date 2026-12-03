@@ -1,6 +1,7 @@
 """Webcam-Fotos für das Training aufnehmen – genau wie die App sie sieht.
 
 Aufruf:  python fotos_aufnehmen.py usb_a
+         python fotos_aufnehmen.py vga
          python fotos_aufnehmen.py sonstiges
          python fotos_aufnehmen.py           (fragt nach der Klasse –
                                               auch per Ausführen-Knopf)
@@ -12,7 +13,7 @@ Tasten:  Leertaste = ein Foto
 
 Die Fotos landen in bilder/<klasse>/webcam/ (volle Auflösung 1920x1080).
 Der grüne Rahmen ist derselbe wie in der App: Stecker so hineinhalten,
-dass er ihn gut ausfüllt.
+dass er ihn gut ausfüllt.   
 """
 import sys
 import time
@@ -49,17 +50,21 @@ def main():
     if not klasse:
         sys.exit("Keine Klasse angegeben.")
     klasse = klasse.replace("-", "_")   # "usb-a" -> "usb_a"
-    vorhandene = {d.name.lower() for d in (PROJEKTORDNER / "bilder").iterdir()
-                  if d.is_dir()}
+    # Ordnername wie vorhanden übernehmen ("vga" -> bilder/VGA/)
+    ordner = {d.name.lower(): d.name for d in (PROJEKTORDNER / "bilder")
+              .iterdir() if d.is_dir()}
+    vorhandene = set(ordner)
     if klasse not in vorhandene:
         antwort = input(f"Die Klasse '{klasse}' gibt es noch nicht "
                         f"(vorhanden: {', '.join(sorted(vorhandene))}).\n"
                         "Wirklich neu anlegen? (j/n): ").strip().lower()
         if antwort != "j":
             sys.exit("Abgebrochen.")
-    ziel = PROJEKTORDNER / "bilder" / klasse / "webcam"
+    ordnername = ordner.get(klasse, klasse)
+    ziel = PROJEKTORDNER / "bilder" / ordnername / "webcam"
     ziel.mkdir(parents=True, exist_ok=True)
-    vorhanden = sum(1 for _ in (PROJEKTORDNER / "bilder" / klasse).rglob("*.*"))
+    vorhanden = sum(1 for _ in (PROJEKTORDNER / "bilder" / ordnername)
+                    .rglob("*.*"))
 
     kamera = cv2.VideoCapture(KAMERA_INDEX, cv2.CAP_DSHOW)
     if not kamera.isOpened():

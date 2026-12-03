@@ -180,6 +180,19 @@ def teilmengen_zuordnen(gruppen, schluessel):
     return zuordnung
 
 
+def datensatz_leeren():
+    """Alle Dateien in 02_datensatz/ löschen. Leere Ordner, die OneDrive
+    oder der Explorer gerade festhält, bleiben einfach stehen."""
+    for datei in DATENSATZ.rglob("*"):
+        if datei.is_file():
+            datei.unlink()
+    for ordner in sorted(DATENSATZ.rglob("*"), reverse=True):
+        try:
+            ordner.rmdir()
+        except OSError:
+            pass
+
+
 def main():
     if not BILDERORDNER.exists():
         sys.exit(f"Ordner {BILDERORDNER} nicht gefunden.")
@@ -193,7 +206,7 @@ def main():
         print("Weggelassen:", ", ".join(sorted(ohne)))
 
     if DATENSATZ.exists():
-        shutil.rmtree(DATENSATZ)
+        datensatz_leeren()
 
     print(f"{'Klasse':<8}{'Fotos':>7}{'Gruppen':>9}"
           + "".join(f"{t:>12}" for t in TEILMENGEN))
