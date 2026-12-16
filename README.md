@@ -34,17 +34,6 @@ z. B. `usb_c_K03_D_js_0012.jpg` (USB-C, Kabel 3, Situation D, Jonas Seidl, Bild 
 
 ## Ordnerstruktur
 
-```
-cablescout_daten/
-├── 00_rohdaten/      unbearbeitete Fotos
-├── 01_originale/     geprüfte Fotos, ein Ordner pro Klasse
-├── 02_datensatz/     train/ val/ test/ – wird per Skript erzeugt (nicht in Git)
-├── 03_aussortiert/
-└── metadaten.csv     Dateiname;Klasse;Kabelexemplar;Situation;Geraet;Fotografiert_von;Datum;Teilmenge
-modell/               kabel_modell.keras, klassen.json, schwellenwert.json
-datenbank/            cablescout.db (wird beim ersten Start angelegt)
-```
-
 | Datei | Aufgabe |
 | --- | --- |
 | `config.py` | Klassen, Pfade, Bildgröße – an einer Stelle |
