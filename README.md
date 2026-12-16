@@ -45,22 +45,4 @@ z. B. `usb_c_K03_D_js_0012.jpg` (USB-C, Kabel 3, Situation D, Jonas Seidl, Bild 
 | `app.py` | Tkinter-Oberfläche mit Webcam, Erkennung und Tag-Verwaltung |
 | `aufnahme.py` | Webcam-Fotos für den Datensatz aufnehmen |
 
-## Schnellstart mit den Roboflow-Bildern (`bilder/`)
 
-Solange noch keine eigenen Fotos in `01_originale/` liegen:
-
-```
-python bilder_aufteilen.py   # 4 Klassen: hdmi, rj45, usb, vga
-python train.py
-python test.py
-```
-
-`bilder_aufteilen.py` fasst alle Roboflow-Varianten (gespiegelt/gedreht) eines
-Originalfotos zusammen, damit dasselbe Foto nie in Training und Test liegt.
-Beide Skripte (`bilder_aufteilen.py`, `daten_vorbereiten.py`) erzeugen
-`02_datensatz/` neu – es gilt das zuletzt ausgeführte. `train.py` nimmt als
-Klassen die Ordner in `02_datensatz/train/`, die Bilder enthalten.
-
-Hinweis: Die Bilder in `bilder/` sind fast nur Produktfotos auf weißem
-Hintergrund. Für eine gute Erkennung mit der Webcam unbedingt eigene
-Webcam-Fotos ergänzen (z. B. mit `aufnahme.py`).
